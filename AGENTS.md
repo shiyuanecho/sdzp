@@ -11,12 +11,18 @@
   cd xmas-tree
   ```
 
-  机器上没有 git，改用压缩包：
+  **国内网络下 `github.com` 经常被挡**（502、超时、连接重置）。遇到这种情况，
+  改从 `codeload.github.com` 下载压缩包，这条通道通常还能通：
 
   ```bash
-  curl -L <链接>/archive/refs/heads/main.zip -o xmas.zip
-  unzip xmas.zip && cd sdzp-main
+  curl -L https://codeload.github.com/<账号>/<仓库>/zip/refs/heads/main -o xmas.zip
+  unzip xmas.zip && cd <仓库>-main
   ```
+
+  几条路都不通时（git 和 codeload 都被挡），说明这台机器连不到 GitHub，
+  请用户改用压缩包分发：让对方把项目 zip 通过微信或网盘传来，解压后直接进目录。
+
+  机器上没有 git 时，也用上面那条 codeload 下载。
 
 - **一个文件夹**：直接进那个目录。
 
