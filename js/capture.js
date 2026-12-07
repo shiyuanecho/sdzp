@@ -6,7 +6,7 @@
  */
 import { composer, renderer } from './scene.js';
 
-const TITLE = 'Merry Christmas';
+const TITLE = '圣诞快乐';
 // 换成你自己的仓库地址；留空字符串就不画水印
 const WATERMARK = 'github.com/shiyuanecho/sdzp';
 
@@ -64,18 +64,16 @@ function drawTitle(ctx, width, height) {
     const scale = width / 1600;
 
     ctx.textAlign = 'center';
-    ctx.shadowColor = 'rgba(252, 238, 167, 0.5)';
-    ctx.shadowBlur = 40 * scale;
+    // 白字压在深红底上，靠一层深色投影撑住轮廓
+    ctx.shadowColor = 'rgba(0, 0, 0, 0.38)';
+    ctx.shadowBlur = 28 * scale;
 
-    const size = Math.round(52 * scale);
-    ctx.font = `400 ${size}px Cinzel, "Times New Roman", serif`;
-    ctx.letterSpacing = `${Math.round(6 * scale)}px`;
+    const size = Math.round(56 * scale);
+    ctx.font = `500 ${size}px "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif`;
+    ctx.letterSpacing = `${Math.round(8 * scale)}px`;
 
-    const gradient = ctx.createLinearGradient(0, 60 * scale, 0, 60 * scale + size);
-    gradient.addColorStop(0, '#ffffff');
-    gradient.addColorStop(1, '#eebb66');
-    ctx.fillStyle = gradient;
-    ctx.fillText(TITLE, width / 2, (60 + 52) * scale);
+    ctx.fillStyle = '#ffffff';
+    ctx.fillText(TITLE, width / 2, (62 + 56) * scale);
 
     ctx.shadowBlur = 0;
     ctx.letterSpacing = '0px';
