@@ -1,6 +1,24 @@
 # AGENTS.md — 交给 AI 助手运行这个项目
 
-这份文件是给 AI Agent 看的。用户把整个文件夹交给你时，按下面的步骤做，不要问多余的问题。
+这份文件是给 AI Agent 看的，按下面的步骤做，不要问多余的问题。
+
+## 先看用户给的是什么
+
+- **GitHub 链接**（最常见）：先 clone 到本地再进目录，公开仓库不需要认证。
+
+  ```bash
+  git clone --depth 1 <链接> xmas-tree
+  cd xmas-tree
+  ```
+
+  机器上没有 git，改用压缩包：
+
+  ```bash
+  curl -L <链接>/archive/refs/heads/main.zip -o xmas.zip
+  unzip xmas.zip && cd sdzp-main
+  ```
+
+- **一个文件夹**：直接进那个目录。
 
 ## 这是什么
 

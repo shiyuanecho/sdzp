@@ -15,6 +15,7 @@ let hat = null;
 let hatGlow = null;
 /** 树尖那颗挂件。帽子钉在它上面，跟它走同一条动画路径。 */
 let hatAnchor = null;
+let hatTopY = 0;
 
 /** 把 2D 轮廓挤出成有厚度的挂件，并居中。 */
 function extrudeShape(shape, depth = 0.22) {
@@ -237,16 +238,17 @@ export function createTree() {
         }
     });
 
-    // 找出树尖那颗挂件当锚点。帽子不再单独走一条 lerp 路径，
-    // 而是每帧贴着它的实时位置，树长出来帽子就一起到位，没有拼接感。
-    let topY = -Infinity;
-    for (const p of particleSystem) {
-        if (p.type === 'PHOTO' || p.isDust) continue;
-        if (p.posTree.y > topY) {
-            topY = p.posTree.y;
-            hatAnchor = p;
-        }
-    }
+    // 找出树尖当锚点。不能只取最高的那一颗——它常常偏在边上、视觉上不显眼，
+    // 帽子照着它放就会悬空。改成取最高一批粒子的均值，贴合实际看到的树尖。
+    const trunk = particleSystem.filter((p) => p.type !== 'PHOTO' && !p.isDust);
+    trunk.sort((a, b) => b.posTree.y - a.posTree.y);
+    const topCount = Math.max(3, Math.floor(trunk.length * 0.03));
+    const tops = trunk.slice(0, topCount);
+    const topY = tops.reduce((sum, p) => sum + p.posTree.y, 0) / tops.length;
+
+    // 锚点仍取这批里最高的那颗，帽子跟着它一起动画
+    hatAnchor = tops[0];
+    hatTopY = topY;
 
     hat = createHat();
     hat.scale.setScalar(1.25);
@@ -283,11 +285,18 @@ function makeInstancedMesh(geometry, material, count) {
  */
 export function updateStar() {
     if (hat && hatAnchor) {
-        // 帽檐局部 y=-0.51，放大后底边压在锚点挂件上
+        // 帽檐局部 y=-0.51，放大后底边压在树尖上
         const factor = hat.scale.x / 1.25;
         if (STATE.mode === 'TREE') {
+            // 每帧量实际渲染出来的最高挂件，不依赖理论坐标：
+            // 粒子还没完全聚拢时，理论高度和眼睛看到的树尖能差好几个单位。
+            let topY = -Infinity;
+            for (const p of particleSystem) {
+                if (p.type === 'PHOTO' || p.isDust) continue;
+                if (p.mesh.position.y > topY) topY = p.mesh.position.y;
+            }
             // 树形状态下锁在树的中轴上，帽尖正对树尖，不会歪到一边
-            hat.position.set(0, hatAnchor.mesh.position.y + 0.64 * factor, 0);
+            hat.position.set(0, topY + 0.64 * factor, 0);
         } else {
             hat.position.copy(hatAnchor.mesh.position);
             hat.position.y += 0.64 * factor;
