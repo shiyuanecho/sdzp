@@ -2,11 +2,11 @@
  * 把当前画面导出成一张可以直接发出去的图片。
  *
  * 用户把自己的照片挂上树之后，最自然的下一步就是截图分享 —— 与其让他们
- * 用系统截图拍到一堆按钮，不如直接给一张干净的、带标题的成品图。
+ * 用系统截图拍到一堆按钮，不如直接给一张干净的成品图。
+ * 画面上不压标题，只留右下角一行淡水印，画面就是画面本身。
  */
 import { composer, renderer } from './scene.js';
 
-const TITLE = '圣诞快乐';
 // 换成你自己的仓库地址；留空字符串就不画水印
 const WATERMARK = 'github.com/shiyuanecho/sdzp';
 
@@ -25,7 +25,7 @@ export async function saveImage() {
     const ctx = canvas.getContext('2d');
 
     ctx.drawImage(gl, 0, 0);
-    drawTitle(ctx, canvas.width, canvas.height);
+    drawWatermark(ctx, canvas.width, canvas.height);
 
     const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
     if (!blob) return false;
@@ -60,25 +60,12 @@ function isIOS() {
     return /iPad|iPhone|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
 }
 
-function drawTitle(ctx, width, height) {
+function drawWatermark(ctx, width, height) {
+    if (!WATERMARK) return;
+
     const scale = width / 1600;
-
-    ctx.textAlign = 'center';
-    // 白字压在深红底上，靠一层深色投影撑住轮廓
-    ctx.shadowColor = 'rgba(0, 0, 0, 0.38)';
-    ctx.shadowBlur = 28 * scale;
-
-    const size = Math.round(56 * scale);
-    ctx.font = `500 ${size}px "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif`;
-    ctx.letterSpacing = `${Math.round(8 * scale)}px`;
-
-    ctx.fillStyle = '#ffffff';
-    ctx.fillText(TITLE, width / 2, (62 + 56) * scale);
-
-    ctx.shadowBlur = 0;
-    ctx.letterSpacing = '0px';
-    ctx.font = `400 ${Math.round(14 * scale)}px ui-monospace, Menlo, monospace`;
-    ctx.fillStyle = 'rgba(212, 175, 55, 0.35)';
     ctx.textAlign = 'right';
+    ctx.font = `400 ${Math.round(14 * scale)}px ui-monospace, Menlo, monospace`;
+    ctx.fillStyle = 'rgba(212, 175, 55, 0.32)';
     ctx.fillText(WATERMARK, width - 28 * scale, height - 24 * scale);
 }
