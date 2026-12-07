@@ -1,11 +1,3 @@
-> **这一份已经改造成离线版。** 所有依赖（Three.js、MediaPipe、手势模型、字体）都内置在 `vendor/`，断网可跑，不需要梯子。
->
-> - 本地怎么用：看 [`使用说明.md`](使用说明.md)
-> - 交给 AI 助手运行：看 [`AGENTS.md`](AGENTS.md)，一句「按 AGENTS.md 跑起来」即可
-> - 一行命令启动：`npx -y xmas-tree-local`
->
-> 下面这个 README 来自上游开源项目，画面和操作部分的说明仍然准确。
-
 <div align="center">
 
 # 🎄 Grand Luxury Tree
