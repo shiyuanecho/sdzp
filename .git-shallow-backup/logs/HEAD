@@ -1,0 +1,30 @@
+0000000000000000000000000000000000000000 d5e6ebfe8409161fa7d8ba7cbac501151a5f5b61 shiyuan <38041994+shiyuanecho@users.noreply.github.com> 1796550656 +0800	clone: from https://github.com/Timo8848/gesture-Christmas_tree-3d_with_photo.git
+d5e6ebfe8409161fa7d8ba7cbac501151a5f5b61 e92f5754d1a1abd1cba499274ddbd4af4bcafc3b 拾元 <shiyuan@local> 1796553577 +0800	commit: 本地化改造：依赖内置、离线可跑、照片目录一键接入
+e92f5754d1a1abd1cba499274ddbd4af4bcafc3b d86eb9c4000b6f49c8aaf7e395ad265e70e75ab7 拾元 <shiyuan@local> 1796554538 +0800	commit: README 顶部加离线版说明，使用说明补客户话术
+d86eb9c4000b6f49c8aaf7e395ad265e70e75ab7 296e7ebbce8636dc405e23a3fc7205e814c62c16 拾元 <shiyuan@local> 1796554767 +0800	commit: AGENTS.md：优先 Node 启动，Python 作后备
+296e7ebbce8636dc405e23a3fc7205e814c62c16 c0d821182270b873bd2f23c1ef9d89eeb4fe4edf 拾元 <shiyuan@local> 1796604007 +0800	commit: 新增 Mac 绿色版：Electron 外壳 + 打包脚本
+c0d821182270b873bd2f23c1ef9d89eeb4fe4edf 88aee8d2742e6e1c8f91d68ba2573cacc8e20f43 拾元 <shiyuan@local> 1796604030 +0800	commit: 使用说明补 Mac 绿色版用法
+88aee8d2742e6e1c8f91d68ba2573cacc8e20f43 3dcb0c0a94ac9465ac5fdb7cd563c364c2cb42e6 拾元 <shiyuan@local> 1796604259 +0800	commit: 补 Intel 版 Mac 包与 Windows 的 CI 构建配置
+3dcb0c0a94ac9465ac5fdb7cd563c364c2cb42e6 f11deeb1db2240c6614b1f1bad0411b83b46663c 拾元 <shiyuan@local> 1796604775 +0800	commit: 新增红、白两套主题，界面颜色收成 CSS 变量
+f11deeb1db2240c6614b1f1bad0411b83b46663c 742cb41e1947dea96492a34e9665a49603964433 拾元 <shiyuan@local> 1796605235 +0800	commit: 界面重排：红色设为默认，标题与按钮做减法
+742cb41e1947dea96492a34e9665a49603964433 65a7dd964b1132062d1ade8e66ae995dc9124f1c 拾元 <shiyuan@local> 1796605248 +0800	commit: 使用说明同步：出图改快捷键 P、补配色切换说明
+65a7dd964b1132062d1ade8e66ae995dc9124f1c 34d3f5f2f967304da1a8614b64f1a207d073fb51 拾元 <shiyuan@local> 1796605494 +0800	commit: 修正树与照片的显示比例
+34d3f5f2f967304da1a8614b64f1a207d073fb51 e2b37b23847dc0798c317f1f2b3ad2c32a9054e9 拾元 <shiyuan@local> 1796605740 +0800	commit: 换成经典圣诞挂件并重做玻璃质感 UI
+e2b37b23847dc0798c317f1f2b3ad2c32a9054e9 de5e44739d47cca68711a98e0dc13a4db9a4b164 拾元 <shiyuan@local> 1796605984 +0800	commit: 圣诞帽跟随三种形态动画，按钮下加手势说明
+de5e44739d47cca68711a98e0dc13a4db9a4b164 5d9e3c9099ea557d5ce9ecf71396b796e05f4237 拾元 <shiyuan@local> 1796606247 +0800	commit: 圣诞帽定位到树身顶端
+5d9e3c9099ea557d5ce9ecf71396b796e05f4237 d02df25df3b00bac9716ba0c63aafc9a192a7c61 拾元 <shiyuan@local> 1796606311 +0800	commit: 调整标题与说明文字排版
+d02df25df3b00bac9716ba0c63aafc9a192a7c61 5cb8ae7190ad4eb5bc89fff1179044aba62deaef 拾元 <shiyuan@local> 1796606448 +0800	commit: 修复圣诞帽被树尖挂件遮挡
+5cb8ae7190ad4eb5bc89fff1179044aba62deaef 4611e9c9cac9d86817a292550934727db46eb87d 拾元 <shiyuan@local> 1796606820 +0800	commit: 圣诞帽改为扣在树尖：清空树顶挂件并按实测最高点定位
+4611e9c9cac9d86817a292550934727db46eb87d 193768f1915c0eae1decbc0487d9f8643da183aa 拾元 <shiyuan@local> 1796607938 +0800	commit: 帽子钉在树尖挂件上，与树共用同一条动画路径
+193768f1915c0eae1decbc0487d9f8643da183aa 9f735e5169c3b1dc239dead7f2592fa5296f751b 拾元 <shiyuan@local> 1796608114 +0800	commit: 圣诞帽摆正并锁定树中轴
+9f735e5169c3b1dc239dead7f2592fa5296f751b 9fa93a512acdf4c13eacfdef5471dc0908c3979f 拾元 <shiyuan@local> 1796608263 +0800	commit: 右上角手势说明与按钮同宽居中
+9fa93a512acdf4c13eacfdef5471dc0908c3979f 05ba61658acaa56a591a1cab3965c720836b5444 拾元 <shiyuan@local> 1796608345 +0800	commit: 雪花改为三层不同大小，加入六角雪花贴图
+05ba61658acaa56a591a1cab3965c720836b5444 c62758e7d08e2658f80d9abd1de19dda9f5995f0 拾元 <shiyuan@local> 1796608408 +0800	commit: 丰富树上圣诞元素：红白袜、彩糖、雪橇
+c62758e7d08e2658f80d9abd1de19dda9f5995f0 5dec717b66ef8517a9af9e825c3b0c9b29390fc1 拾元 <shiyuan@local> 1796608726 +0800	commit: 摄像头预览改为圆形小窗
+5dec717b66ef8517a9af9e825c3b0c9b29390fc1 41ab3d98016215db7f023c8affb3f7448b7d191e 拾元 <shiyuan@local> 1796608861 +0800	commit: 占位图换成圣诞主题：四角鹿角 + 红苹果 + 添加照片
+41ab3d98016215db7f023c8affb3f7448b7d191e 0819b6b833d4db63de891c0a114dd4b26834aecf 拾元 <shiyuan@local> 1796608906 +0800	commit: 袜子改红底白毛袜口，糖果条纹加密加艳
+0819b6b833d4db63de891c0a114dd4b26834aecf 32c8a015083e100254613ab4cd9efd4e664d7c7e 拾元 <shiyuan@local> 1796609115 +0800	commit: 上传真照片时撤掉占位图，放大抽选改为不重复洗牌
+32c8a015083e100254613ab4cd9efd4e664d7c7e 6c63ba45cb03f1967684b03f370f78b389625552 拾元 <shiyuan@local> 1796615999 +0800	commit: 清空绿色版方案，回到纯代码状态
+6c63ba45cb03f1967684b03f370f78b389625552 61d2ac49aac915d33384de1f384c73f8bcba25d4 拾元 <shiyuan@local> 1796616043 +0800	commit: 文档同步：移除已作废的绿色版章节
+61d2ac49aac915d33384de1f384c73f8bcba25d4 b30151569674ebab6a54368a096a97f7845cd5ae 拾元 <shiyuan@local> 1796616273 +0800	commit: 清除所有指向原作者的链接
+b30151569674ebab6a54368a096a97f7845cd5ae 98f279d1574bcc4bf678161bb7492c4a5f9094f8 拾元 <shiyuan@local> 1796616364 +0800	commit: 仓库地址换成 shiyuanecho/sdzp

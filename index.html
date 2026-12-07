@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>圣诞快乐 · 3D照片树</title>
+    <meta name="description" content="用手势和照片点亮的 3D 粒子圣诞树，基于 Three.js 与 MediaPipe。">
+    <meta name="theme-color" content="#050d1a">
+
+    <!-- 分享到社交平台时的预览卡片 -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="圣诞快乐 · 3D照片树">
+    <meta property="og:description" content="挥挥手就能让这棵粒子圣诞树炸裂成星云，还能把你的照片挂上去。Three.js + MediaPipe，纯前端。">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <script>
+        // 默认是圣诞红；地址栏 ?theme=midnight|snow 切另外两套，要和 js/config.js 的 THEMES 对应
+        (function () {
+            var t = new URLSearchParams(location.search).get('theme');
+            if (t === 'midnight' || t === 'snow') document.documentElement.dataset.theme = t;
+        })();
+    </script>
+
+    <link rel="stylesheet" href="css/fonts.css">
+    <link rel="stylesheet" href="css/style.css">
+
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "./vendor/three/three.module.js",
+            "three/addons/": "./vendor/three/addons/",
+            "@mediapipe/tasks-vision": "./vendor/mediapipe/vision_bundle.mjs"
+        }
+    }
+    </script>
+</head>
+<body>
+
+    <div id="loader">
+        <div class="loader-text">Merry Christmas</div>
+    </div>
+
+    <div id="canvas-container"></div>
+
+    <div id="ui-layer">
+        <header id="title-block">
+            <h1>圣诞快乐</h1>
+            <p class="subtitle">Merry Christmas</p>
+        </header>
+
+        <div class="controls-wrapper">
+            <label class="upload-btn">
+                添加照片
+                <input type="file" id="file-input" multiple accept="image/*">
+            </label>
+            <div class="btn-group">
+                <button type="button" id="audio-toggle" class="audio-toggle" title="静音 / 开启音乐" aria-label="静音音乐" aria-pressed="true">
+                    <svg class="icon-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M11 5 6 9H3v6h3l5 4V5Z"></path>
+                        <path d="M15.5 8.5a5 5 0 0 1 0 7"></path>
+                        <path d="M18.5 5.5a9 9 0 0 1 0 13"></path>
+                    </svg>
+                    <svg class="icon-sound-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M11 5 6 9H3v6h3l5 4V5Z"></path>
+                        <path d="m16 9 5 6m0-6-5 6"></path>
+                    </svg>
+                </button>
+                <button type="button" id="camera-toggle" class="audio-toggle camera-toggle" title="关闭画面 / 开启画面" aria-label="关闭摄像头画面" aria-pressed="true">
+                    <svg class="icon-camera-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="2" y="6" width="14" height="12" rx="2"></rect>
+                        <path d="m16 10 6-3v10l-6-3z"></path>
+                    </svg>
+                    <svg class="icon-camera-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="2" y="6" width="14" height="12" rx="2"></rect>
+                        <path d="m16 10 6-3v10l-6-3z"></path>
+                        <path d="M3 3l18 18"></path>
+                    </svg>
+                </button>
+            </div>
+            <p class="gesture-help">
+                握拳 · 聚成树<br>
+                张开手掌 · 散成星云<br>
+                OK 手势 · 放大照片
+            </p>
+            <p class="hint-text">拖拽旋转 · 滚轮缩放 · 按 P 保存图片</p>
+        </div>
+    </div>
+
+    <div id="webcam-wrapper">
+        <video id="webcam" autoplay playsinline muted></video>
+    </div>
+    <div id="status-info">Initializing…</div>
+    <div id="debug-info">—</div>
+
+    <!-- 圣诞背景音乐：默认开启，循环播放；右上角小喇叭可静音 -->
+    <audio id="bgm" src="./圣诞音乐.MP3" loop preload="auto"></audio>
+
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>

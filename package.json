@@ -1,0 +1,23 @@
+{
+  "name": "xmas-tree-local",
+  "version": "1.0.0",
+  "description": "离线 3D 粒子圣诞树，手势控制，照片上树。一条命令本地起服务。",
+  "type": "module",
+  "bin": {
+    "xmas-tree": "bin/xmas.mjs"
+  },
+  "files": [
+    "bin",
+    "css",
+    "js",
+    "index.html",
+    "vendor"
+  ],
+  "scripts": {
+    "start": "node bin/xmas.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,447 @@
+/* ============ 主题变量 ============ */
+/* 默认是圣诞红。地址栏加 ?theme=midnight 或 ?theme=snow 切另外两套。 */
+:root {
+    --bg: #2a0508;
+    --bg-grad: radial-gradient(circle at center, #4c0a10 0%, #310509 55%, #1c0305 100%);
+    --gold: #f0c75e;
+    --gold-text: rgba(240, 199, 94, 0.92);
+    --gold-text-soft: rgba(240, 199, 94, 0.8);
+    --gold-line-faint: rgba(240, 199, 94, 0.2);
+    --gold-line-soft: rgba(240, 199, 94, 0.35);
+    --gold-line: rgba(240, 199, 94, 0.42);
+    --gold-line-strong: rgba(240, 199, 94, 0.55);
+    --text-accent: #ffe9b8;
+    --title-glow: rgba(255, 220, 160, 0.55);
+    --title-grad: linear-gradient(to bottom, #fff4dc, #f0b855);
+    --panel-bg: rgba(48, 8, 12, 0.62);
+    --card-bg: rgba(52, 9, 13, 0.92);
+}
+
+/* 备选：原来的午夜蓝 + 香槟金，地址栏加 ?theme=midnight */
+html[data-theme="midnight"] {
+    --bg: #050d1a;
+    --bg-grad: radial-gradient(circle at center, #0f2027 0%, #203a43 50%, #2c5364 100%);
+    --gold: #d4af37;
+    --gold-text: rgba(212, 175, 55, 0.9);
+    --gold-text-soft: rgba(212, 175, 55, 0.8);
+    --gold-line-faint: rgba(212, 175, 55, 0.2);
+    --gold-line-soft: rgba(212, 175, 55, 0.35);
+    --gold-line: rgba(212, 175, 55, 0.4);
+    --gold-line-strong: rgba(212, 175, 55, 0.5);
+    --text-accent: #fceea7;
+    --title-glow: rgba(252, 238, 167, 0.6);
+    --title-grad: linear-gradient(to bottom, #fff, #eebb66);
+    --panel-bg: rgba(20, 20, 20, 0.6);
+    --overlay-bg: rgba(0, 0, 0, 0.5);
+    --card-bg: rgba(10, 16, 28, 0.9);
+    --shadow: rgba(0, 0, 0, 0.6);
+    --shadow-strong: rgba(0, 0, 0, 0.9);
+    --on-gold: #000;
+    --cam-bg: #000;
+    --muted-text: rgba(255, 255, 255, 0.6);
+    --muted-text-soft: rgba(255, 255, 255, 0.45);
+}
+
+/* 雪白：冷白底 + 深金 + 深色文字。纯白会把金色压灰，所以带一点蓝。 */
+html[data-theme="snow"] {
+    --bg: #e4edf5;
+    --bg-grad: radial-gradient(circle at center, #ffffff 0%, #eaf2f8 55%, #cfdfec 100%);
+    --gold: #a8761a;
+    --gold-text: rgba(120, 82, 18, 0.95);
+    --gold-text-soft: rgba(120, 82, 18, 0.82);
+    --gold-line-faint: rgba(120, 82, 18, 0.18);
+    --gold-line-soft: rgba(120, 82, 18, 0.32);
+    --gold-line: rgba(120, 82, 18, 0.4);
+    --gold-line-strong: rgba(120, 82, 18, 0.55);
+    --text-accent: #24374a;
+    --title-glow: rgba(36, 55, 74, 0.16);
+    --title-grad: linear-gradient(to bottom, #2b3d52, #7a5a1a);
+    --panel-bg: rgba(255, 255, 255, 0.72);
+    --overlay-bg: rgba(255, 255, 255, 0.6);
+    --card-bg: rgba(255, 255, 255, 0.94);
+    --shadow: rgba(70, 95, 120, 0.22);
+    --shadow-strong: rgba(70, 95, 120, 0.3);
+    --on-gold: #fff;
+    --cam-bg: #1b2733;
+    --muted-text: rgba(30, 45, 60, 0.66);
+    --muted-text-soft: rgba(30, 45, 60, 0.5);
+}
+
+/* ============ 基础 ============ */
+body {
+    margin: 0;
+    overflow: hidden;
+    background: var(--bg-grad);
+    background-color: var(--bg);
+    font-family: 'Times New Roman', serif;
+}
+
+#canvas-container {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+}
+
+/* ============ 加载遮罩 ============ */
+#loader {
+    position: absolute;
+    inset: 0;
+    background: var(--bg);
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.8s ease-out;
+}
+
+.loader-text {
+    color: #ffffff;
+    font-size: 13px;
+    letter-spacing: 0.3em;
+    font-family: 'Cinzel', 'Times New Roman', serif;
+    font-weight: 400;
+}
+
+/* ============ UI 层 ============ */
+#ui-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    pointer-events: none;
+    box-sizing: border-box;
+    transition: opacity 0.5s ease;
+}
+
+/* 标题退到左上角。金色只留给树，界面用暖白，两层不抢。 */
+#title-block {
+    position: absolute;
+    top: 32px;
+    left: 36px;
+    pointer-events: none;
+    padding: 16px 28px 18px;
+    border-radius: 20px;
+    background: rgba(255, 247, 240, 0.08);
+    border: 1px solid rgba(255, 245, 235, 0.18);
+    backdrop-filter: blur(24px) saturate(150%);
+    -webkit-backdrop-filter: blur(24px) saturate(150%);
+    box-shadow: 0 14px 44px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+h1 {
+    margin: 0;
+    color: #fff8f0;
+    font-family: 'Hiragino Maru Gothic ProN', 'Hiragino Sans GB', 'PingFang SC', sans-serif;
+    font-size: clamp(21px, 2.8vw, 30px);
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    line-height: 1.2;
+    text-shadow: 0 1px 14px rgba(0, 0, 0, 0.28);
+}
+
+.subtitle {
+    margin: 8px 0 0;
+    color: #fff8f0;
+    font-family: 'Cinzel', 'Times New Roman', serif;
+    font-size: 10px;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+}
+
+/* ============ 控制按钮 ============ */
+.controls-wrapper {
+    position: absolute;
+    top: 30px;
+    right: 30px;
+    width: 176px;
+    pointer-events: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    z-index: 20;
+    transition: opacity 0.5s ease;
+}
+
+.btn-group {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 8px 0;
+}
+
+/* 右上角小喇叭：圆形，和上传按钮同一套玻璃质感 */
+.audio-toggle {
+    width: 38px;
+    height: 38px;
+    margin: 0;
+    padding: 9px;
+    box-sizing: border-box;
+    border: 1px solid rgba(255, 245, 235, 0.24);
+    border-radius: 50%;
+    background: rgba(255, 247, 240, 0.1);
+    color: #fff8f0;
+    cursor: pointer;
+    backdrop-filter: blur(24px) saturate(150%);
+    -webkit-backdrop-filter: blur(24px) saturate(150%);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    transition: all 0.3s ease;
+}
+
+.audio-toggle:hover,
+.audio-toggle:focus-visible {
+    background: rgba(255, 248, 240, 0.22);
+    border-color: rgba(255, 245, 235, 0.42);
+    transform: translateY(-1px);
+}
+
+.audio-toggle svg { width: 100%; height: 100%; display: block; }
+.audio-toggle .icon-sound-off { display: none; }
+.audio-toggle.is-muted { color: rgba(255, 240, 225, 0.55); }
+.audio-toggle.is-muted .icon-sound-on { display: none; }
+.audio-toggle.is-muted .icon-sound-off { display: block; }
+
+/* 摄像头按钮：图标切换 */
+.camera-toggle .icon-camera-off { display: none; }
+.camera-toggle.is-hidden { color: rgba(255, 240, 225, 0.55); }
+.camera-toggle.is-hidden .icon-camera-on { display: none; }
+.camera-toggle.is-hidden .icon-camera-off { display: block; }
+
+/*
+ * 关画面只做视觉隐藏，不能用 display:none —— 那会让部分浏览器暂停视频解码，
+ * MediaPipe 就从 video 读不到帧、手势识别跟着失效。visibility/opacity 不影响解码。
+ * 状态文字和提示文字是识别反馈，保留显示。
+ */
+#webcam-wrapper.preview-hidden {
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0s linear 0.3s;
+}
+
+.upload-btn {
+    background: rgba(255, 247, 240, 0.1);
+    border: 1px solid rgba(255, 245, 235, 0.24);
+    color: #fff8f0;
+    padding: 12px 28px;
+    cursor: pointer;
+    letter-spacing: 0.12em;
+    font-size: 13px;
+    font-weight: 500;
+    font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', sans-serif;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(24px) saturate(150%);
+    -webkit-backdrop-filter: blur(24px) saturate(150%);
+    border-radius: 14px;
+    width: 100%;
+    box-sizing: border-box;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+.upload-btn:hover,
+.upload-btn:focus-within {
+    background: rgba(255, 248, 240, 0.22);
+    color: #fff8f0;
+    border-color: rgba(255, 245, 235, 0.42);
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+    transform: translateY(-1px);
+}
+
+.gesture-help {
+    width: 100%;
+    box-sizing: border-box;
+    margin: 8px 0 0;
+    padding: 0;
+    color: rgba(255, 240, 225, 0.62);
+    font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', sans-serif;
+    font-size: 11px;
+    line-height: 1.75;
+    letter-spacing: 0.04em;
+    text-align: center;
+    pointer-events: none;
+    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.4);
+}
+
+/* 操作提示：进右上角控件区，排在手势说明下方、居中 */
+.hint-text {
+    width: 100%;
+    box-sizing: border-box;
+    margin: 12px 0 0;
+    padding: 8px 6px;
+    border-radius: 12px;
+    background: rgba(255, 247, 240, 0.07);
+    border: 1px solid rgba(255, 245, 235, 0.12);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    color: rgba(255, 245, 235, 0.55);
+    font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif;
+    font-size: 9px;
+    letter-spacing: 0;
+    line-height: 1.5;
+    text-align: center;
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+input[type='file'] {
+    /* 不能用 display:none，否则键盘用户无法聚焦到 label 里的 input */
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* ============ 摄像头预览 ============ */
+#webcam-wrapper {
+    position: absolute;
+    /* 底边 72px：给正下方的提示框（bottom 6px、约 60px 高）留出空间，避免重叠 */
+    bottom: 72px;
+    left: 28px;
+    width: 128px;
+    height: 128px;
+    border: 1px solid rgba(255, 245, 235, 0.28);
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    border-radius: 50%;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 50;
+    background: rgba(20, 4, 6, 0.55);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    transition: opacity 0.5s ease;
+}
+
+#webcam {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scaleX(-1); /* 镜像，符合照镜子的直觉 */
+}
+
+/* 状态条：摄像头上方的一行简短提示（正下方留给操作提示） */
+#status-info {
+    position: absolute;
+    bottom: 208px;
+    left: 28px;
+    width: 128px;
+    color: rgba(255, 240, 225, 0.72);
+    font-size: 10px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    background: rgba(20, 4, 6, 0.42);
+    border-radius: 9px;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    padding: 5px 8px;
+    text-align: center;
+    pointer-events: none;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* ============ 快捷键状态 ============ */
+/* H：隐藏所有 UI，用于截图 / 录屏 */
+/*
+ * 只写 opacity:0 是不够的：.controls-wrapper 自己声明了 pointer-events:auto，
+ * 会盖过从祖先继承来的 none，于是「隐藏」后的按钮依然会吃掉点击 ——
+ * 想拖拽旋转却打开了文件选择框。visibility:hidden 既能真正取消命中测试，
+ * 也能让按钮退出 Tab 顺序；延迟 0.5s 生效是为了不打断淡出动画。
+ */
+.ui-hidden-all #ui-layer,
+.ui-hidden-all #webcam-wrapper,
+.ui-hidden-all #status-info {
+    opacity: 0;
+    pointer-events: none;
+    visibility: hidden;
+    transition: opacity 0.5s ease, visibility 0s linear 0.5s;
+}
+
+/*
+ * 这条必须单独写，且不能依赖上面那个带延迟的 visibility：
+ * 一是 .controls-wrapper 自己的 pointer-events:auto 会盖过祖先的 none，
+ * 二是 visibility 挂在 transition 上，延迟期间（以及标签页被浏览器冻结时）
+ * 按钮依然可点。pointer-events 不参与过渡，写在这里是立即生效的。
+ */
+.ui-hidden-all .controls-wrapper {
+    pointer-events: none;
+}
+
+/* D：手势原始数值默认隐藏，调阈值时才打开 */
+#debug-info {
+    position: absolute;
+    bottom: 64px;
+    left: 28px;
+    width: 168px;
+    display: none;
+    color: var(--gold-text);
+    font-size: 10px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    background: var(--shadow);
+    padding: 2px 5px;
+    pointer-events: none;
+}
+
+.debug-visible #debug-info {
+    display: block;
+}
+
+/* ============ 小屏适配 ============ */
+@media (max-width: 720px) {
+    #title-block {
+        top: 22px;
+        left: 22px;
+    }
+
+    .controls-wrapper {
+        top: auto;
+        bottom: 22px;
+        right: 22px;
+    }
+
+    .hint-text { font-size: 9px; }
+
+    #webcam-wrapper {
+        width: 92px;
+        height: 92px;
+        bottom: auto;
+        top: 20px;
+        left: 20px;
+    }
+
+    #status-info,
+    #debug-info {
+        left: 20px;
+        width: 92px;
+        font-size: 9px;
+    }
+
+    /* 操作提示已占摄像头正下方（top 118px），状态条顺延到它下面 */
+    #status-info { top: 190px; bottom: auto; }
+    #debug-info { top: 218px; bottom: auto; }
+}
+
+/* 雪白主题：玻璃背板改成半透明白，文字转深色 */
+html[data-theme="snow"] #title-block,
+html[data-theme="snow"] .upload-btn,
+html[data-theme="snow"] .hint-text,
+html[data-theme="snow"] .audio-toggle {
+    background: rgba(255, 255, 255, 0.62);
+    border-color: rgba(255, 255, 255, 0.85);
+}
+html[data-theme="snow"] h1,
+html[data-theme="snow"] .upload-btn,
+html[data-theme="snow"] .audio-toggle {
+    color: #24374a;
+    text-shadow: none;
+}
+html[data-theme="snow"] .hint-text { color: rgba(36, 55, 74, 0.65); }
+html[data-theme="snow"] .gesture-help { color: #fff; background: rgba(36, 55, 74, 0.55); }
+html[data-theme="snow"] .upload-btn:hover { background: rgba(255, 255, 255, 0.9); color: #24374a; }
+/* 浅底上白字看不见，加载文字和副标题改用深绿 */
+html[data-theme="snow"] .loader-text,
+html[data-theme="snow"] .subtitle { color: #1b7a43; }
